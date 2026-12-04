@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<!-- saved from url=(0173)file:///C:/Users/junghyunkim03/aicontents_publisher_AM/.claude/worktrees/today-news-e5161b/albamon-content-factory/tools/short-term-employment-guide/deploy-public/index.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단기알바 4대보험·주휴수당 비교표 | 알바몬 사장님</title>
+<meta name="am-tool-id" content="short_term_employment_guide">
+<meta name="am-tool-version" content="v1-0">
+<!-- 노무사 검토 전 '검토용 배포' — 검색 비노출. 최종 발행(검토 완료) 시 이 줄 삭제 -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="단기알바를 채용할 때 근무 상황별로 4대보험 가입과 주휴수당 지급 여부가 어떻게 달라지는지, 2026년·2027년 기준으로 비교해 보세요.">
+<link rel="stylesheet" href="./단기알바 4대보험·주휴수당 비교표 _ 알바몬 사장님_v4_files/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 근무 상황별 4대보험·주휴수당 비교표 — 스타일
+   토큰 출처: 알바몬 사장님 블로그 테마값 = Vol.1(2027 최저시급)·Vol.2(인건비 계산기)에서 확인·재사용.
+   accent #FF501B · 글자강조 #D63E0F · surface #f6f6f6 · 본문 #292929 · 제목 #1e293b · 보조 #415160 · radius 8px
+   Hero·장식 이미지 없이, 첫 화면에 연도 버튼과 비교표가 바로 보이게. */
+:root{
+  --accent:#FF501B; --accent-text:#D63E0F; --accent-soft:#FFF3ED;
+  --change-bg:#FFE5D6;   /* 연도별 변경 칸 배경(3차 수정 §1) */
+  --ink:#292929; --head:#1e293b; --muted:#415160; --faint:#6b7684;
+  --line:#e5e7eb; --field:#c9ced6; --surface:#f6f6f6; --err:#c62828;
+  --ok:#1a7f37; --r:8px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);
+  font-family:"IBM Plex Sans","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 36px;overflow-x:hidden}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid #1a73e8;outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 상단 */
+.series{font-size:.75rem;font-weight:700;color:var(--accent-text)}
+h1{font-size:1.5rem;line-height:1.3;color:var(--head);margin:2px 0 4px}
+.sub{font-size:.9375rem;color:var(--muted)}
+
+/* 연도 선택 */
+.yearpick{display:flex;align-items:center;gap:12px;margin:16px 0 14px;flex-wrap:wrap}
+.yearpick-label{font-size:.875rem;font-weight:600;color:var(--head)}
+/* 활성 연도 = 알바몬 오렌지 배경+흰 글씨, 비활성 = 회색 배경(2차 수정 §2) */
+.seg.yearseg{display:inline-flex;gap:6px;background:transparent;padding:0}
+.yearseg button{border:1px solid var(--field);background:var(--surface);padding:9px 20px;border-radius:var(--r);font-size:.9375rem;font-weight:700;color:var(--muted);cursor:pointer;min-height:42px;white-space:nowrap}
+.yearseg button[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* 고용보험 기준 안내 */
+.eibasis{background:var(--surface);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.eibasis .ei-title{font-size:.8125rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.eibasis .ei-head{font-size:1.1875rem;font-weight:800;color:var(--head);letter-spacing:-.01em}
+.eibasis .ei-head.pending{color:var(--accent-text)}
+.eibasis .ei-note{font-size:.875rem;color:var(--muted);margin-top:4px}
+.eibasis .ei-caveat{font-size:.8125rem;color:var(--accent-text);margin-top:6px;font-weight:600}
+
+/* 범례 */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;font-size:.8125rem;color:var(--muted)}
+.legend .lg{display:inline-flex;align-items:center;gap:5px}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;flex:none}
+/* 적용=중립 짙은 회색, 제외=연한 회색(대시 #84909E — 3차 수정 §1로 가독성↑). 변경은 배경색으로만 표시 */
+.ico.pos{background:#eceff3;color:#334155}
+.ico.neg{background:#f3f4f6;color:#84909e}
+.ico svg{width:12px;height:12px}
+.legend .lg.change .swatch{width:14px;height:14px;border-radius:3px;background:var(--change-bg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+
+/* 비교표 — 아이콘만 표시 → table-layout:fixed 로 보험 5열 균등, 근무 상황 열 고정폭.
+   폭을 줄여 375~430px 에서 가로 스크롤 없이 전체가 보이게(2차 수정 §6). */
+.tablewrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r)}
+#compareTable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;min-width:332px}
+#compareTable caption{caption-side:top}
+#compareTable th,#compareTable td{padding:12px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+#compareTable thead th{background:#fafbfc;font-size:.8125rem;font-weight:700;color:var(--muted);white-space:nowrap}
+#compareTable thead th:not(.c-scn){width:11.2%}   /* 보험 5열 균등 */
+#compareTable tbody tr:last-child th,#compareTable tbody tr:last-child td{border-bottom:0}
+/* 근무 상황 열(고정폭 + sticky). 근무 조건은 2~3줄 줄바꿈 허용 */
+.c-scn{text-align:left!important;position:sticky;left:0;z-index:2;background:#fff;width:44%;padding-left:12px!important;padding-right:8px!important}
+thead .c-scn{z-index:3;background:#fafbfc}
+.scn-name{font-weight:700;color:var(--head);display:block;font-size:.9375rem;line-height:1.3}
+.scn-meta{font-size:.75rem;color:var(--faint);display:block;margin-top:2px;line-height:1.4}
+.scn-note-mark{color:var(--accent-text);font-weight:700;cursor:help}
+/* 결과 칸: 아이콘만. 변경 칸은 배경색만 다르게(아이콘은 일반 칸과 동일 — 3차 수정 §1) */
+.cell{display:inline-flex;align-items:center;justify-content:center}
+td.changed{background:var(--change-bg)}
+
+.tablehint{font-size:.75rem;color:var(--faint);margin:6px 0 0}
+
+/* 각주(표 아래) — 사례별(.foot-notes) + 공통 가정(.foot-common) */
+.foot{margin-top:12px}
+.foot-notes,.foot-common{margin:0;padding:0;list-style:none;font-size:.75rem;color:var(--faint);line-height:1.6}
+.foot-notes li,.foot-common li{margin:2px 0;padding-left:0}
+.foot-notes b{color:var(--accent-text)}
+.foot-common{margin-top:8px}
+.foot-common li{position:relative;padding-left:10px}
+.foot-common li::before{content:"·";position:absolute;left:2px}
+
+.review-bar{font-size:.75rem;color:var(--err);background:#fdecea;border-radius:var(--r);padding:6px 12px;margin:10px 0 0}
+
+/* 임베드 모드: 제목은 블로그 본문 텍스트로 */
+body.embed #pageHead{display:none}
+body.embed .wrap{padding-top:4px}
+
+/* 반응형 — 셀 아이콘만이라 폭이 작아 375/390/430px 에서 가로 스크롤 없이 전체 표시.
+   320px 에서는 min-width(332px) 로 약간의 내부 스크롤만 허용. 연도 변경 전후 폭/높이 동일. */
+@media(max-width:600px){
+  h1{font-size:1.3125rem}
+  #compareTable{font-size:.8125rem}
+  #compareTable th,#compareTable td{padding:11px 3px}
+  .scn-name{font-size:.875rem}
+}
+@media(max-width:400px){
+  .wrap{padding:16px 12px 32px}
+  .yearseg button{padding:9px 16px}
+  .c-scn{padding-left:10px!important}
+  .scn-meta{font-size:.6875rem}
+}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header id="pageHead">
+    <p class="series">알바몬 사장님 블로그</p>
+    <h1>단기알바 4대보험·주휴수당 비교표</h1>
+    <p class="sub">우리 매장 단기알바 채용 상황별로 보험 가입과 주휴수당 지급 여부를 확인할 수 있어요.</p>
+  </header>
+  <p id="reviewBar" class="review-bar" hidden="">내부 검토 화면 · 노무사 검토 전입니다. 공개 배포본이 아니에요.</p>
+
+  <!-- 연도 선택 -->
+  <div class="yearpick">
+    <span class="yearpick-label">연도 선택</span>
+    <div class="seg yearseg" id="yearSeg" role="tablist" aria-label="연도 선택"><button type="button" role="tab" data-year="2026" aria-selected="true">2026년</button><button type="button" role="tab" data-year="2027" aria-selected="false" class="pending">2027년 예정</button></div>
+  </div>
+
+  <!-- 선택 연도 고용보험 기준 -->
+  <section class="eibasis" id="eiBasis" aria-live="polite"><div class="ei-title">2026년 고용보험 일반 가입 기준</div><div class="ei-head">월 60시간 이상 · 주 15시간 이상</div><div class="ei-note">계약에서 정한 근무시간을 기준으로 판단해요.</div></section>
+
+  <!-- 범례 -->
+  <div class="legend" id="legend" aria-hidden="false"><span class="lg"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>가입·지급 대상</span><span class="lg"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span>대상 아님</span><span class="lg change"><span class="swatch"></span>2027년 변경 항목</span></div>
+
+  <!-- 비교표 -->
+  <section class="tablewrap" id="tableWrap" aria-live="polite">
+    <table id="compareTable">
+      <caption class="sr-only">단기알바 근무 상황별 산재·고용·국민연금·건강보험·주휴수당 적용 여부</caption>
+      <thead id="compareHead"><tr><th class="c-scn" scope="col">근무 상황</th><th scope="col">산재</th><th scope="col">고용</th><th scope="col">연금</th><th scope="col">건강</th><th scope="col">주휴</th></tr></thead>
+      <tbody id="compareBody"><tr><th scope="row" class="c-scn"><span class="scn-name">하루 단기알바</span><span class="scn-meta">하루 8시간 · 일당 8.8만원</span></th><td class=""><span class="cell pos" role="img" aria-label="산재보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="고용보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="국민연금 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="건강보험 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="주휴수당 없음"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td></tr><tr><th scope="row" class="c-scn"><span class="scn-name">3일 단기알바</span><span class="scn-meta">하루 8시간 · 일당 8.8만원</span></th><td class=""><span class="cell pos" role="img" aria-label="산재보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="고용보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="국민연금 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="건강보험 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="주휴수당 없음"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td></tr><tr><th scope="row" class="c-scn"><span class="scn-name">일주일 단기알바<sup class="scn-note-mark" title="월~일 7일 근로계약이 유지되고, 소정근로일에 개근한 경우예요(일요일이 주휴일).">*</sup></span><span class="scn-meta">주 40시간 · 일당 8.8만원</span></th><td class=""><span class="cell pos" role="img" aria-label="산재보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="고용보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="국민연금 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="건강보험 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="주휴수당 발생"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td></tr><tr><th scope="row" class="c-scn"><span class="scn-name">한 달 단기알바</span><span class="scn-meta">주 20시간 · 월 115만원</span></th><td class=""><span class="cell pos" role="img" aria-label="산재보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="고용보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="국민연금 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="건강보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="주휴수당 발생"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td></tr><tr><th scope="row" class="c-scn"><span class="scn-name">2개월 주말 알바</span><span class="scn-meta">주 8시간 · 월 45만원</span></th><td class=""><span class="cell pos" role="img" aria-label="산재보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="고용보험 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="국민연금 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="건강보험 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="주휴수당 없음"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td></tr><tr><th scope="row" class="c-scn"><span class="scn-name">2개월 단기알바<sup class="scn-note-mark" title="주 12시간이라 월 근로시간이 60시간 미만이에요.">**</sup></span><span class="scn-meta">주 12시간 · 월 85만원</span></th><td class=""><span class="cell pos" role="img" aria-label="산재보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class="changed"><span class="cell neg" role="img" aria-label="고용보험 제외 (2027년 변경)"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="국민연금 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="건강보험 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="주휴수당 없음"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td></tr><tr><th scope="row" class="c-scn"><span class="scn-name">3개월 주말 알바</span><span class="scn-meta">주 8시간 · 월 45만원</span></th><td class=""><span class="cell pos" role="img" aria-label="산재보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell pos" role="img" aria-label="고용보험 적용"><span class="ico pos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="국민연금 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="건강보험 제외"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td><td class=""><span class="cell neg" role="img" aria-label="주휴수당 없음"><span class="ico neg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></span></td></tr></tbody>
+    </table>
+  </section>
+  <p class="tablehint" id="tableHint" hidden="">※ 좁은 화면에서는 표를 좌우로 넘겨서 볼 수 있어요.</p>
+
+  <!-- 각주 -->
+  <div class="foot">
+    <ul class="foot-notes" id="scnNotes"><li><b>*</b> 일주일 단기알바(주 40시간 · 일당 8.8만원): 월~일 7일 근로계약이 유지되고, 소정근로일에 개근한 경우예요(일요일이 주휴일).</li><li><b>**</b> 2개월 단기알바(주 12시간 · 월 85만원): 주 12시간이라 월 근로시간이 60시간 미만이에요.</li></ul>   <!-- 사례별(스크립트가 채움) -->
+    <ul class="foot-common">
+      <li>일반 매장(음식점·카페·편의점)의 18~59세 내국인 신규 채용 사례예요. 월 보수는 세전 예시이고, 계약에서 정한 근무일에 개근한 경우예요(휴게시간 제외).</li>
+      <li>개별 가입 특례·임의가입에 해당하지 않는 경우예요.</li>
+      <li>2026년부터 고용보험 가입을 유지한 근로자에게는 경과조치가 적용돼요(기존 가입자의 자격 유지).</li>
+      <li>2027년 세부 기준은 입법예고안이며, 최종 시행령 확인 후 확정돼요.</li>
+    </ul>
+  </div>
+
+  <!-- 복수 사업장·공통 서류·적용 전제·예외·출처는 툴에서 빼고 아티클 본문 텍스트로 넣음 → BODY-TEXT.md -->
+</main>
+
+<script type="module">
+/* === data.js (inlined) === */
+/* 근무 상황별 4대보험·주휴수당 비교표 — 데이터 단일 소스
+ *
+ * 설계 원칙(개발 가이드 §4·§11):
+ * - 근무 상황(기간·시간·보수)은 연도를 바꿔도 "고정"된다. 연도별로 바뀌는 건 제도 기준의 영향을 받는 칸뿐이다.
+ * - 2026/2027 결과를 각각 중복 작성하지 않는다. BASE_RESULTS(=2026 확정) 한 벌만 두고,
+ *   실제 달라지는 칸만 YEAR_OVERRIDES 로 관리한다. 강조(배경색 #FFE5D6)는 2026↔2027 값이 다른 칸에서 자동 파생된다.
+ * - 여기엔 "검증되지 않은 법률 판단 로직"을 넣지 않는다(가이드 §11). 결과값은 노무사 검토 대상인 고정 매트릭스다.
+ *   판정 로직과 경계값 교차검증은 tests/ 에서만 수행한다(UI 미사용).
+ *
+ * ⚠ 2027년 수치·판정은 2026-07-10 입법예고안 기준이며 최종 시행령/공포 전까지 "예정"이다. → config.years[2027].confirmed=false
+ */
+
+/* ── 연도 ─────────────────────────────────────────── */
+const YEARS = [2026, 2027];
+
+/* 기본 선택 연도: 현재 연도 기준(가이드 §3). 현재 연도가 목록에 있으면 그 해, 아니면 범위로 보정. */
+function defaultYear(now = new Date()) {
+  const y = now.getFullYear();
+  if (YEARS.includes(y)) return y;
+  if (y < YEARS[0]) return YEARS[0];
+  return YEARS[YEARS.length - 1];
+}
+
+/* ── 연도별 고용보험 일반 가입 기준(표 상단 안내) ───────── */
+const YEAR_CONFIG = {
+  2026: {
+    label: '2026년',
+    tabLabel: '2026년',
+    confirmed: true,
+    effectiveDate: '2026-01-01',
+    eiWageThreshold: null,          // 2026은 보수 기준이 아니라 시간 기준
+    reviewedAt: '2026-12-04',
+    sourceUrl: 'https://www.law.go.kr/법령/고용보험법시행령/제3조',
+    ei: {
+      title: '2026년 고용보험 일반 가입 기준',
+      headline: '월 60시간 이상 · 주 15시간 이상',
+      note: '계약에서 정한 근무시간을 기준으로 판단해요.',
+      caveat: null,
+    },
+  },
+  2027: {
+    label: '2027년',
+    tabLabel: '2027년 예정',
+    confirmed: false,               // '예정' 마스터 플래그(탭 라벨·caveat 구동). 법 시행 + 금액 기준 모두 확정되면 true.
+    // ↓ 법률 시행일과 시행령상 금액 기준을 "별도로" 관리(요청 7번)
+    effectiveDate: '2027-01-01',    // 개정 고용보험법 시행일(법률상). 공포본으로 확정 필요 → NOMUSA-REVIEW
+    lawEffectiveConfirmed: false,   // 위 시행일이 공포본으로 확정됐는지
+    eiWageThreshold: 800000,        // 시행령상 월 보수 기준(입법예고안)
+    wageThresholdConfirmed: false,  // 위 80만원 기준이 최종 시행령으로 확정됐는지(시행일과 별개)
+    reviewedAt: '2026-12-04',
+    sourceUrl: 'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19649',
+    ei: {
+      title: '2027년 고용보험 일반 가입 기준',
+      headline: '월 보수 80만원 이상',
+      note: '근무시간 대신 월 보수를 기준으로 판단해요.',
+      caveat: '※ 월 80만원은 입법예고안 기준이에요.',
+    },
+  },
+};
+
+/* ── 비교표 열(보험 종류) ─────────────────────────── */
+const COLUMNS = [
+  { key: 'sanjae',  short: '산재', full: '산재보험' },
+  { key: 'ei',      short: '고용', full: '고용보험' },
+  { key: 'np',      short: '연금', full: '국민연금' },
+  { key: 'nhi',     short: '건강', full: '건강보험' },
+  { key: 'holiday', short: '주휴', full: '주휴수당' },
+];
+
+/* ── 결과값 토큰 ──────────────────────────────────── */
+/* pos=true → 체크 아이콘, false → 대시 아이콘 (색만으로 구분하지 않음, 가이드 §9) */
+const VALUES = {
+  '적용':      { pos: true },
+  '제외':      { pos: false },
+  '신규 적용': { pos: true },
+  '원칙 제외': { pos: false },
+  '발생':      { pos: true },
+  '없음':      { pos: false },
+};
+function isPositive(v) {
+  return VALUES[v] ? VALUES[v].pos : false;
+}
+
+/* ── 근무 상황 8개(고정) ──────────────────────────── */
+/* 근무 기간 짧은 순 정렬(3차 수정 §3). 이름은 계약기간, meta(보조 텍스트)는 주당 근무시간·급여(2026=2027 동일).
+ * pendingReview: 노무사 검증 전까지 공개 배포본(기본 보기)에서 제외하고, 내부 검토(?review=1)에서만 표시. */
+const SCENARIOS = [
+  { id: 'S01', name: '하루 단기알바',   meta: '하루 8시간 · 일당 8.8만원' },
+  { id: 'S02', name: '3일 단기알바',    meta: '하루 8시간 · 일당 8.8만원' },
+  { id: 'S03', name: '일주일 단기알바', meta: '주 40시간 · 일당 8.8만원',
+    note: '월~일 7일 근로계약이 유지되고, 소정근로일에 개근한 경우예요(일요일이 주휴일).' },
+  { id: 'S04', name: '한 달 단기알바',  meta: '주 20시간 · 월 115만원' },
+  { id: 'S07', name: '한 달 단기알바',  meta: '주 15시간 · 월 79.2만원', pendingReview: true,
+    note: '주휴수당을 포함한 월 보수 예시예요(실제 모든 달의 급여가 79.2만원이라는 뜻은 아니에요). ' +
+          '2027년 보수 산정 방식·보험 적용 여부는 노무사 검토 후 확정돼요 — 확정 전까지 공개 배포본에서는 제외돼요.' },
+  { id: 'S05', name: '2개월 주말 알바', meta: '주 8시간 · 월 45만원' },
+  { id: 'S06', name: '2개월 단기알바',  meta: '주 12시간 · 월 85만원',
+    note: '주 12시간이라 월 근로시간이 60시간 미만이에요.' },
+  { id: 'S08', name: '3개월 주말 알바', meta: '주 8시간 · 월 45만원' },
+];
+
+/* ── 2026년(=BASE) 결과 ───────────────────────────── */
+const BASE_RESULTS = {
+  S01: { sanjae: '적용', ei: '적용', np: '제외', nhi: '제외', holiday: '없음' },
+  S02: { sanjae: '적용', ei: '적용', np: '제외', nhi: '제외', holiday: '없음' },
+  S03: { sanjae: '적용', ei: '적용', np: '제외', nhi: '제외', holiday: '발생' },
+  S04: { sanjae: '적용', ei: '적용', np: '적용', nhi: '적용', holiday: '발생' },
+  S05: { sanjae: '적용', ei: '제외', np: '제외', nhi: '제외', holiday: '없음' },
+  S06: { sanjae: '적용', ei: '제외', np: '제외', nhi: '제외', holiday: '없음' },
+  S07: { sanjae: '적용', ei: '적용', np: '적용', nhi: '적용', holiday: '발생' },
+  S08: { sanjae: '적용', ei: '적용', np: '제외', nhi: '제외', holiday: '없음' },
+};
+
+/* ── 연도별 변경 칸만 ─────────────────────────────── */
+/* 2027 입법예고안: S06 고용 제외→신규 적용, S07 고용 적용→원칙 제외. 나머지는 2026과 동일. */
+const YEAR_OVERRIDES = {
+  2027: {
+    S06: { ei: '신규 적용' },   // 공개 표에서 유일하게 배경색 강조되는 칸
+    S07: { ei: '원칙 제외' },   // pendingReview — 공개 표에서는 S07 행 자체가 숨겨짐
+  },
+};
+
+/* 해당 연도의 전체 결과(얕은 병합). */
+function resultsFor(year) {
+  const ov = YEAR_OVERRIDES[year] || {};
+  const out = {};
+  for (const s of SCENARIOS) {
+    out[s.id] = Object.assign({}, BASE_RESULTS[s.id], ov[s.id] || {});
+  }
+  return out;
+}
+
+/* 2026↔2027 사이에 값이 달라지는 칸 목록 → 배경색(#FFE5D6) 강조용(연도 무관, 어느 연도를 봐도 같은 칸을 표시). */
+function changedCells() {
+  const a = resultsFor(YEARS[0]);
+  const b = resultsFor(YEARS[YEARS.length - 1]);
+  const cells = [];
+  for (const s of SCENARIOS) {
+    for (const col of Object.keys(a[s.id])) {
+      if (a[s.id][col] !== b[s.id][col]) cells.push({ scenario: s.id, column: col });
+    }
+  }
+  return cells;
+}
+function isChanged(sid, col) {
+  return changedCells().some((c) => c.scenario === sid && c.column === col);
+}
+
+/* ── 범례(2차 수정 §1: 셀 텍스트 삭제 → 범례로 의미 안내) ── */
+const LEGEND = [
+  { type: 'pos',    label: '가입·지급 대상' },
+  { type: 'neg',    label: '대상 아님' },
+  { type: 'change', label: '2027년 변경 항목' },
+];
+
+/* 공통 서류·적용 전제·고용보험 예외·공식 참고자료·복수 사업장 합산은 "툴에서 빼고" 아티클 본문 텍스트로 넣는다.
+ * 붙여넣기용 원문은 BODY-TEXT.md 에 보존한다(툴 미표시). */
+
+const TOOL_ID = 'short_term_employment_guide';
+const POST_SOURCE = 'am-short-term-guide';   // iframe ↔ 부모창 postMessage 식별자
+
+/* === script.js (inlined) === */
+/* 근무 상황별 4대보험·주휴수당 비교표 — UI.
+ * 데이터·판정은 data.js(고정 매트릭스)에 위임한다. 이 파일은 렌더링·연도 전환·분석 이벤트·iframe 높이만 담당.
+ * 단일 파일 배포 시 build.mjs 가 data.js + 이 파일을 index.html 에 인라인한다. */
+
+/* ===== 설정 ===== */
+const CONFIG = {
+  GTM_ID: '',   // 비우면 dataLayer.push·부모창 postMessage만. 운영 GTM/GA4 확정 후 기입.
+};
+
+/* ===== 공통 ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const EMBED = qs.get('embed') === '1';
+const REVIEW = qs.get('review') === '1';
+if (EMBED) document.body.classList.add('embed');
+if (REVIEW) $('#reviewBar').hidden = false;
+
+/* ===== 분석 이벤트 ===== */
+const sent = {};
+function track(name, params, once) {
+  if (once && sent[name]) return;
+  if (once) sent[name] = 1;
+  const payload = Object.assign({ event: name, tool_id: TOOL_ID }, params || {});
+  try { (window.dataLayer = window.dataLayer || []).push(payload); } catch (e) {}
+  try { if (parent !== window) parent.postMessage({ source: POST_SOURCE, event: 'analytics', name, params: params || {} }, '*'); } catch (e) {}
+}
+if (CONFIG.GTM_ID) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONFIG.GTM_ID);
+  document.head.appendChild(s);
+}
+
+/* ===== 아이콘 ===== */
+const CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DASH = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function icon(pos) {
+  return `<span class="ico ${pos ? 'pos' : 'neg'}">${pos ? CHECK : DASH}</span>`;
+}
+
+/* ===== 상태 ===== */
+let year = defaultYear();
+let firstChangeDone = false;
+
+/* ===== 연도 버튼 ===== */
+function buildYearSeg() {
+  const seg = $('#yearSeg');
+  seg.innerHTML = YEARS.map((y) => {
+    const c = YEAR_CONFIG[y];
+    const sel = y === year;
+    return `<button type="button" role="tab" data-year="${y}" aria-selected="${sel}"${!c.confirmed ? ' class="pending"' : ''}>${c.tabLabel}</button>`;
+  }).join('');
+  seg.querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => selectYear(Number(b.dataset.year), true));
+  });
+}
+
+function selectYear(y, fromClick) {
+  if (!YEARS.includes(y)) return;
+  const prev = year;
+  // 같은 연도 반복 클릭 → 변경 이벤트 없음(가이드 §13)
+  if (y === prev) return;
+  year = y;
+
+  if (fromClick) {
+    if (!firstChangeDone) { firstChangeDone = true; track('tool_start', { selected_year: year }, true); }
+    track('tool_year_change', { previous_year: prev, selected_year: year });
+  }
+  render();
+}
+
+/* ===== 렌더 ===== */
+function renderEiBasis() {
+  const c = YEAR_CONFIG[year];
+  const pend = c.confirmed ? '' : ' pending';
+  $('#eiBasis').innerHTML =
+    `<div class="ei-title">${c.ei.title}</div>` +
+    `<div class="ei-head${pend}">${c.ei.headline}</div>` +
+    `<div class="ei-note">${c.ei.note}</div>` +
+    (c.ei.caveat ? `<div class="ei-caveat">${c.ei.caveat}</div>` : '');
+}
+
+function renderLegend() {
+  $('#legend').innerHTML = LEGEND.map((l) => {
+    if (l.type === 'change') return `<span class="lg change"><span class="swatch"></span>${l.label}</span>`;
+    return `<span class="lg"><span class="ico ${l.type === 'pos' ? 'pos' : 'neg'}">${l.type === 'pos' ? CHECK : DASH}</span>${l.label}</span>`;
+  }).join('');
+}
+
+function renderTable() {
+  $('#compareHead').innerHTML =
+    '<tr><th class="c-scn" scope="col">근무 상황</th>' +
+    COLUMNS.map((c) => `<th scope="col">${c.short}</th>`).join('') + '</tr>';
+
+  // 노무사 검증 전 사례(pendingReview)는 공개 보기에서 제외, 내부 검토(?review=1)에서만 표시(3차 수정 §3)
+  const scenarios = SCENARIOS.filter((s) => REVIEW || !s.pendingReview);
+  const res = resultsFor(year);
+  let noteN = 0;
+  const noteItems = [];
+  $('#compareBody').innerHTML = scenarios.map((s) => {
+    let nameCell = `<span class="scn-name">${s.name}</span><span class="scn-meta">${s.meta}</span>`;
+    if (s.note) {
+      noteN += 1;
+      const mark = '*'.repeat(noteN);
+      nameCell = `<span class="scn-name">${s.name}<sup class="scn-note-mark" title="${s.note.replace(/"/g, '&quot;')}">${mark}</sup></span><span class="scn-meta">${s.meta}</span>`;
+      noteItems.push(`<li><b>${mark}</b> ${s.name}(${s.meta}): ${s.note}</li>`);
+    }
+    const cells = COLUMNS.map((c) => {
+      const v = res[s.id][c.key];
+      const pos = isPositive(v);
+      const changed = isChanged(s.id, c.key);
+      // 셀에는 아이콘만(2차 수정 §1). 의미는 범례로, 스크린리더는 aria-label 로.
+      const aria = `${c.full} ${v}${changed ? ' (2027년 변경)' : ''}`;
+      return `<td class="${changed ? 'changed' : ''}"><span class="cell ${pos ? 'pos' : 'neg'}" role="img" aria-label="${aria}">${icon(pos)}</span></td>`;
+    }).join('');
+    return `<tr><th scope="row" class="c-scn">${nameCell}</th>${cells}</tr>`;
+  }).join('');
+
+  // 각주: 사례별 표시는 스크립트가 채우고, 공통 가정은 index.html 의 .foot-common 정적 목록.
+  const notesEl = $('#scnNotes');
+  if (notesEl) notesEl.innerHTML = noteItems.join('');
+}
+
+function syncYearSeg() {
+  $('#yearSeg').querySelectorAll('button').forEach((b) => {
+    b.setAttribute('aria-selected', String(Number(b.dataset.year) === year));
+  });
+}
+
+function render() {
+  syncYearSeg();
+  renderEiBasis();
+  renderTable();
+  track('tool_result_view', { selected_year: year });
+  postHeightSoon();
+}
+
+/* ===== iframe 높이 ===== */
+function postHeight() {
+  try {
+    if (parent !== window)
+      parent.postMessage({ source: POST_SOURCE, event: 'resize', height: Math.ceil(document.body.getBoundingClientRect().height + 8) }, '*');
+  } catch (e) {}
+}
+function postHeightSoon() { postHeight(); setTimeout(postHeight, 150); setTimeout(postHeight, 500); }
+if ('ResizeObserver' in window) new ResizeObserver(() => { postHeight(); updateTableHint(); }).observe(document.body);
+window.addEventListener('load', postHeightSoon);
+window.addEventListener('resize', postHeightSoon);
+
+/* 가로 스크롤 힌트(표가 넘칠 때만 — 320px 등 좁은 폭) */
+function updateTableHint() {
+  const w = $('#tableWrap');
+  if (w) $('#tableHint').hidden = !(w.scrollWidth > w.clientWidth + 2);
+}
+window.addEventListener('resize', updateTableHint);
+
+/* ===== 시작 ===== */
+buildYearSeg();
+renderLegend();
+track('tool_view', { default_year: year }, true);   // 조회 → 결과조회 순서 보장
+render();
+updateTableHint();
+
+</script>
+
+
+</body></html>
